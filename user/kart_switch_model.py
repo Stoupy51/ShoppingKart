@@ -199,6 +199,9 @@ tag @s remove {ns}.owner
 """)
 
 	write_function(f"{ns}:kart/switch_model/trigger", f"""
+# A trigger enabled before the lock still fires once
+execute if score #lock_model {ns}.data matches 1 run return run scoreboard players reset @s {ns}.trigger_model
+
 ## Manage trigger value
 # If trigger == -1, add 1 to current_model
 # If trigger == -2, subtract 1 from current_model

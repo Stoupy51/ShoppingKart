@@ -6,6 +6,9 @@
 # @within	shopping_kart:v1.5.0/tick [ as @a & at @s ]
 #
 
+# A trigger enabled before the lock still fires once
+execute if score #lock_model shopping_kart.data matches 1 run return run scoreboard players reset @s shopping_kart.trigger_model
+
 ## Manage trigger value
 # If trigger == -1, add 1 to current_model
 # If trigger == -2, subtract 1 from current_model

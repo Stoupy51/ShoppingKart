@@ -18,6 +18,8 @@
   - `-3`: Ride the nearest kart
   - `-4`: Random model
 
+  Setting `#lock_model shopping_kart.data` to 1 turns this trigger off, for a pack that picks each player's `shopping_kart.current_model` itself.
+
 A kart left without a player can be mounted again with a right click on its top once it has stopped.
 
 ## ⚙️ Configuration Commands

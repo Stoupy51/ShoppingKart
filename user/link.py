@@ -36,8 +36,8 @@ execute as @e[tag={ns}.kart] at @s run function {ns}:kart/tick/main
 # Kart visual
 execute as @e[tag={ns}.kart_visual] run function {ns}:kart/tick/visual
 
-# Detect model change
-scoreboard players enable @a {ns}.trigger_model
+# Detect model change, unless a pack picks the models itself
+execute unless score #lock_model {ns}.data matches 1 run scoreboard players enable @a {ns}.trigger_model
 execute as @a unless score @s {ns}.trigger_model matches 0 at @s run function {ns}:kart/switch_model/trigger
 """)
 
