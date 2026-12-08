@@ -3,7 +3,7 @@
 #
 # @executed	as @a & at @s
 #
-# @within	shopping_kart:v1.5.0/tick [ as @a & at @s ]
+# @within	shopping_kart:v1.6.0/tick [ as @a & at @s ]
 #
 
 # A trigger enabled before the lock still fires once
