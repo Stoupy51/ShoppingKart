@@ -2,6 +2,7 @@
 	"replace": true,
 	"values": [
 		"camel",
+		"chicken",
 		"donkey",
 		"happy_ghast",
 		"horse",
@@ -9,6 +10,7 @@
 		"mule",
 		"ravager",
 		"spider",
+		"strider",
 		"trader_llama",
 		"zombie_horse"
 	]

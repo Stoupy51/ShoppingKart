@@ -71,6 +71,6 @@ def setup_resources(ctx: Context) -> None:
 	for signal in ("kart_spawned", "kart_mounted", "kart_collision", "player_hit"):
 		write_tag(f"{ns}:signals/{signal}", ctx.data.function_tags)
 
-	json_content = {"replace":True,"values":["camel","donkey","happy_ghast","horse","llama","mule","ravager","spider","trader_llama","zombie_horse"]}
+	json_content = {"replace":True,"values":["camel","chicken","donkey","happy_ghast","horse","llama","mule","ravager","spider","strider","trader_llama","zombie_horse"]}
 	ctx.data["minecraft"].entity_type_tags["dismounts_underwater"] = set_json_encoder(EntityTypeTag(json_content))
 

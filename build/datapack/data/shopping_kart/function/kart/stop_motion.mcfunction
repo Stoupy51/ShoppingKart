@@ -19,7 +19,7 @@ execute if score #collision_type shopping_kart.data matches 0 run scoreboard pla
 execute if score #collision_type shopping_kart.data matches 0 run scoreboard players operation @s shopping_kart.engine *= #99 shopping_kart.data
 execute if score #collision_type shopping_kart.data matches 0 run scoreboard players operation @s shopping_kart.engine /= #100 shopping_kart.data
 execute if score #collision_type shopping_kart.data matches 0 run particle smoke ~ ~1 ~ 1 1 1 0 10 force @a[distance=..50]
-execute if score #collision_type shopping_kart.data matches 0 run playsound mechanization:gadgets.epac_overheat block @a ~ ~ ~ .25 0.1
+execute if score #collision_type shopping_kart.data matches 0 run playsound block.fire.extinguish block @a ~ ~ ~ .25 0.1
 
 # Large collision
 execute if score #collision_type shopping_kart.data matches 1 run scoreboard players operation @s shopping_kart.motion_x *= #10 shopping_kart.data
