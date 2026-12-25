@@ -7,7 +7,8 @@
 #
 
 # If not no_steering tag, get rotation from player, else keep rotation
-execute if entity @s[tag=!shopping_kart.no_steering] on passengers run data modify storage shopping_kart:main Rotation set from entity @s Rotation
+data modify storage shopping_kart:main Rotation set from entity @s Rotation
+execute if entity @s[tag=!shopping_kart.no_steering] on passengers if entity @s[type=player] run data modify storage shopping_kart:main Rotation set from entity @s Rotation
 execute if entity @s[tag=!shopping_kart.no_steering] run data modify entity @s Rotation[0] set from storage shopping_kart:main Rotation[0]
 
 # Reuse not steering marker function

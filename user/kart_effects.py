@@ -31,7 +31,8 @@ execute on passengers at @s run playsound block.note_block.harp block @s ~ ~ ~ .
 
 	write_function(f"{ns}:kart/effects/forced_acceleration", f"""
 # If not no_steering tag, get rotation from player, else keep rotation
-execute if entity @s[tag=!{ns}.no_steering] on passengers run data modify storage {ns}:main Rotation set from entity @s Rotation
+data modify storage {ns}:main Rotation set from entity @s Rotation
+execute if entity @s[tag=!{ns}.no_steering] on passengers if entity @s[type=player] run data modify storage {ns}:main Rotation set from entity @s Rotation
 execute if entity @s[tag=!{ns}.no_steering] run data modify entity @s Rotation[0] set from storage {ns}:main Rotation[0]
 
 # Reuse not steering marker function
