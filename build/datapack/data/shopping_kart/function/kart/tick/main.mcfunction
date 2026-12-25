@@ -3,7 +3,7 @@
 #
 # @executed	at @s
 #
-# @within	shopping_kart:v1.6.1/tick [ at @s ]
+# @within	shopping_kart:v1.6.2/tick [ at @s ]
 #
 
 # Slow down, Speed up engine, refresh booster timer

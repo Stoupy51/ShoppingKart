@@ -1,7 +1,7 @@
 
-#> shopping_kart:v1.6.1/tick
+#> shopping_kart:v1.6.2/tick
 #
-# @within	shopping_kart:v1.6.1/load/tick_verification
+# @within	shopping_kart:v1.6.2/load/tick_verification
 #
 
 # Detect if a player is moving

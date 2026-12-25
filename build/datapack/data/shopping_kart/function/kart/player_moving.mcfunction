@@ -3,7 +3,7 @@
 #
 # @executed	as @a[gamemode=!spectator,predicate=...] & at @s
 #
-# @within	shopping_kart:v1.6.1/tick [ as @a[gamemode=!spectator,predicate=...] & at @s ]
+# @within	shopping_kart:v1.6.2/tick [ as @a[gamemode=!spectator,predicate=...] & at @s ]
 #
 
 tag @s add shopping_kart.temp
