@@ -13,5 +13,6 @@ execute store result score #nx shopping_kart.data run data get entity @s Pos[0] 
 execute store result score #nz shopping_kart.data run data get entity @s Pos[2] 1000
 scoreboard players operation #collision_x shopping_kart.data += #nx shopping_kart.data
 scoreboard players operation #collision_z shopping_kart.data += #nz shopping_kart.data
+scoreboard players set #touching shopping_kart.data 1
 kill @s
 

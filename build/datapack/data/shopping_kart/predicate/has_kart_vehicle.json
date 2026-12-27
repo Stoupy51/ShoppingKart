@@ -3,7 +3,11 @@
 	"entity": "this",
 	"predicate": {
 		"vehicle": {
-			"nbt": "{Tags:[\"shopping_kart.kart\"]}"
+			"minecraft:entity_tags": {
+				"all_of": [
+					"shopping_kart.kart"
+				]
+			}
 		}
 	}
 }

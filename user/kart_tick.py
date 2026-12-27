@@ -63,13 +63,8 @@ effect give @s slowness infinite 255 true
 """)
 
 	write_function(f"{ns}:kart/tick/visual", f"""
-## Kill self is there is no vehicle, but take first rotation otherwise
-data remove storage {ns}:main Rotation
-execute on vehicle run data modify storage {ns}:main Rotation set from entity @s Rotation[0]
-execute store result score #rotation {ns}.data run data get entity @s Rotation[0] 10000
-execute store result score #rotation {ns}.data run data get storage {ns}:main Rotation 10000
-scoreboard players add #rotation {ns}.data 1800000
-execute store result entity @s Rotation[0] float 0.0001 run scoreboard players get #rotation {ns}.data
-execute unless data storage {ns}:main Rotation run kill @s
+## Kill self if there is no vehicle, but face its back otherwise
+execute unless predicate {ns}:has_vehicle run return run kill @s
+execute on vehicle rotated as @s on passengers if entity @s[tag={ns}.kart_visual] run rotate @s ~180 0
 """)
 

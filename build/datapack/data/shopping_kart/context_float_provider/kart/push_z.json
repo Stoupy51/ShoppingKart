@@ -1,0 +1,65 @@
+{
+	"type": "minecraft:add",
+	"inputs": [
+		{
+			"type": "minecraft:mul",
+			"inputs": [
+				{
+					"type": "minecraft:from_int",
+					"input": {
+						"type": "minecraft:score",
+						"target": {
+							"type": "minecraft:fixed",
+							"name": "#left"
+						},
+						"score": "shopping_kart.data"
+					}
+				},
+				{
+					"type": "minecraft:sin",
+					"input": {
+						"type": "minecraft:mul",
+						"inputs": [
+							{
+								"type": "minecraft:storage",
+								"storage": "shopping_kart:temp",
+								"path": "kart.Rotation[0]"
+							},
+							0.017453292519943295
+						]
+					}
+				}
+			]
+		},
+		{
+			"type": "minecraft:mul",
+			"inputs": [
+				{
+					"type": "minecraft:from_int",
+					"input": {
+						"type": "minecraft:score",
+						"target": {
+							"type": "minecraft:fixed",
+							"name": "#forward"
+						},
+						"score": "shopping_kart.data"
+					}
+				},
+				{
+					"type": "minecraft:cos",
+					"input": {
+						"type": "minecraft:mul",
+						"inputs": [
+							{
+								"type": "minecraft:storage",
+								"storage": "shopping_kart:temp",
+								"path": "kart.Rotation[0]"
+							},
+							0.017453292519943295
+						]
+					}
+				}
+			]
+		}
+	]
+}

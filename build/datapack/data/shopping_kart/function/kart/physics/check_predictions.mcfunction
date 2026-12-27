@@ -1,7 +1,7 @@
 
 #> shopping_kart:kart/physics/check_predictions
 #
-# @executed	at @s[tag=!shopping_kart.forced_acceleration]
+# @executed	positioned as @s run
 #
 # @within	shopping_kart:kart/physics/calculation
 #

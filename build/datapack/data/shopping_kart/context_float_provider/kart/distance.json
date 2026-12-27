@@ -1,0 +1,21 @@
+{
+	"type": "minecraft:length",
+	"inputs": [
+		{
+			"type": "minecraft:from_int",
+			"input": {
+				"type": "minecraft:score",
+				"target": "this",
+				"score": "shopping_kart.old_pos_x"
+			}
+		},
+		{
+			"type": "minecraft:from_int",
+			"input": {
+				"type": "minecraft:score",
+				"target": "this",
+				"score": "shopping_kart.old_pos_z"
+			}
+		}
+	]
+}

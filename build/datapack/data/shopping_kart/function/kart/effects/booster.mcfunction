@@ -1,10 +1,16 @@
 
 #> shopping_kart:kart/effects/booster
 #
-# @executed	at @s[tag=!shopping_kart.forced_acceleration]
+# @executed	positioned as @s run
 #
 # @within	shopping_kart:kart/physics/calculation
 #
+
+# Booster : 1 = west, 2 = east, 3 = north, 4 = south
+execute if block ~ ~-1 ~ magenta_glazed_terracotta[facing=west] run scoreboard players set #booster shopping_kart.data 1
+execute if block ~ ~-1 ~ magenta_glazed_terracotta[facing=east] run scoreboard players set #booster shopping_kart.data 2
+execute if block ~ ~-1 ~ magenta_glazed_terracotta[facing=north] run scoreboard players set #booster shopping_kart.data 3
+execute if block ~ ~-1 ~ magenta_glazed_terracotta[facing=south] run scoreboard players set #booster shopping_kart.data 4
 
 execute if score @s shopping_kart.booster_timer matches 0 if score #booster shopping_kart.data matches 1..2 run scoreboard players operation #old shopping_kart.data = #new_motion_x shopping_kart.data
 execute if score @s shopping_kart.booster_timer matches 0 if score #booster shopping_kart.data matches 3..4 run scoreboard players operation #old shopping_kart.data = #new_motion_z shopping_kart.data

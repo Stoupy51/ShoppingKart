@@ -1,7 +1,9 @@
 
 # ruff: noqa: E501
 # Imports
-from beet import Advancement, BlockTag, EntityTypeTag, Predicate
+import math
+
+from beet import Advancement, BlockTag, ContextFloatProvider, EntityTypeTag, Predicate
 from stewbeet import Context, JsonDict, set_json_encoder, write_tag
 
 
@@ -11,7 +13,7 @@ def setup_resources(ctx: Context) -> None:
 
 	json_content: JsonDict
 
-	json_content = {"type":"minecraft:entity_properties","entity":"this","predicate":{"vehicle":{"nbt":f"{{Tags:[\"{ns}.kart\"]}}"}}}
+	json_content = {"type":"minecraft:entity_properties","entity":"this","predicate":{"vehicle":{"minecraft:entity_tags":{"all_of":[f"{ns}.kart"]}}}}
 	ctx.data[ns].predicates["has_kart_vehicle"] = set_json_encoder(Predicate(json_content), max_level=-1)
 
 	json_content = {"type":"minecraft:entity_scores","entity":"this","scores":{f"{ns}.id":{"type":"minecraft:score","target":{"type":"minecraft:fixed","name":"#predicate"},"score":f"{ns}.id"}}}
@@ -67,6 +69,20 @@ def setup_resources(ctx: Context) -> None:
 
 	json_content = {"values":["soul_sand","mud","mud_brick_slab","mud_brick_stairs","mud_brick_wall","honey_block","slime_block"]}
 	ctx.data[ns].block_tags["kart_surfaces/very_slow"] = set_json_encoder(BlockTag(json_content))
+
+	def score(target: str | JsonDict, objective: str) -> JsonDict:
+		return {"type":"minecraft:from_int","input":{"type":"minecraft:score","target":target,"score":f"{ns}.{objective}"}}
+
+	# Forward is (-sin, cos) of the yaw and left is (cos, sin)
+	yaw: JsonDict = {"type":"minecraft:mul","inputs":[{"type":"minecraft:storage","storage":f"{ns}:temp","path":"kart.Rotation[0]"},math.pi / 180]}
+	sin, cos = ({"type":f"minecraft:{function}","input":yaw} for function in ("sin", "cos"))
+	forward, left = (score({"type":"minecraft:fixed","name":holder}, "data") for holder in ("#forward", "#left"))
+	for name, json_content in (
+		("push_x", {"type":"minecraft:sub","left":{"type":"minecraft:mul","inputs":[left,cos]},"right":{"type":"minecraft:mul","inputs":[forward,sin]}}),
+		("push_z", {"type":"minecraft:add","inputs":[{"type":"minecraft:mul","inputs":[left,sin]},{"type":"minecraft:mul","inputs":[forward,cos]}]}),
+		("distance", {"type":"minecraft:length","inputs":[score("this", "old_pos_x"),score("this", "old_pos_z")]}),
+	):
+		ctx.data[ns].context_float_providers[f"kart/{name}"] = set_json_encoder(ContextFloatProvider(json_content), max_level=-1)
 
 	for signal in ("kart_spawned", "kart_mounted", "kart_collision", "player_hit"):
 		write_tag(f"{ns}:signals/{signal}", ctx.data.function_tags)

@@ -10,6 +10,12 @@ def setup_kart_effects_functions(ctx: Context) -> None:
 	ns: str = ctx.project_id
 
 	write_function(f"{ns}:kart/effects/booster", f"""
+# Booster : 1 = west, 2 = east, 3 = north, 4 = south
+execute if block ~ ~-1 ~ magenta_glazed_terracotta[facing=west] run scoreboard players set #booster {ns}.data 1
+execute if block ~ ~-1 ~ magenta_glazed_terracotta[facing=east] run scoreboard players set #booster {ns}.data 2
+execute if block ~ ~-1 ~ magenta_glazed_terracotta[facing=north] run scoreboard players set #booster {ns}.data 3
+execute if block ~ ~-1 ~ magenta_glazed_terracotta[facing=south] run scoreboard players set #booster {ns}.data 4
+
 execute if score @s {ns}.booster_timer matches 0 if score #booster {ns}.data matches 1..2 run scoreboard players operation #old {ns}.data = #new_motion_x {ns}.data
 execute if score @s {ns}.booster_timer matches 0 if score #booster {ns}.data matches 3..4 run scoreboard players operation #old {ns}.data = #new_motion_z {ns}.data
 execute if score #booster {ns}.data matches 1 run scoreboard players add #new_motion_x {ns}.data 2500000
@@ -31,27 +37,18 @@ execute on passengers at @s run playsound block.note_block.harp block @s ~ ~ ~ .
 
 	write_function(f"{ns}:kart/effects/forced_acceleration", f"""
 # If not no_steering tag, get rotation from player, else keep rotation
-data modify storage {ns}:main Rotation set from entity @s Rotation
-execute if entity @s[tag=!{ns}.no_steering] on passengers if entity @s[type=player] run data modify storage {ns}:main Rotation set from entity @s Rotation
-execute if entity @s[tag=!{ns}.no_steering] run data modify entity @s Rotation[0] set from storage {ns}:main Rotation[0]
+execute if entity @s[tag=!{ns}.no_steering] on passengers if entity @s[type=player] rotated as @s on vehicle run rotate @s ~ ~
 
-# Reuse not steering marker function
-execute positioned 0 0 0 summon marker run function {ns}:kart/effects/no_steering_marker
+function {ns}:kart/effects/full_ahead
 function {ns}:kart/called_by_player
-
+scoreboard players set #keys {ns}.data 0
 """)
 
-	write_function(f"{ns}:kart/effects/no_steering", f"""
-data modify storage {ns}:main Rotation set from entity @s Rotation
-execute positioned 0 0 0 summon marker run function {ns}:kart/effects/no_steering_marker
-""")
-
-	write_function(f"{ns}:kart/effects/no_steering_marker", f"""
-data modify entity @s Rotation[0] set from storage {ns}:main Rotation[0]
-execute at @s run tp @s ^ ^ ^1000
-execute store result score #motion_x {ns}.data run data get entity @s Pos[0] 17.5671456314799
-execute store result score #motion_z {ns}.data run data get entity @s Pos[2] 17.5671456314799
-kill @s
+	write_function(f"{ns}:kart/effects/full_ahead", f"""
+# Push of a kart that goes where it faces, whatever the keys held
+scoreboard players set #forward {ns}.data 17567
+scoreboard players set #left {ns}.data 0
+scoreboard players set #keys {ns}.data 1
 """)
 
 	write_function(f"{ns}:kart/effects/speed_down", f"""

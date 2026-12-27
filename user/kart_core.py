@@ -9,26 +9,9 @@ from stewbeet import write_function
 def setup_kart_core_functions(ctx: Context) -> None:
 	ns: str = ctx.project_id
 
-	write_function(f"{ns}:kart/add_motion_from_marker_pos", f"""
-# Collect marker position
-execute store result score #temp_x {ns}.data run data get entity @s Pos[0] 1.5
-execute store result score #temp_z {ns}.data run data get entity @s Pos[2] 1.5
-
-# Add marker position to motion
-scoreboard players operation #motion_x {ns}.data += #temp_x {ns}.data
-scoreboard players operation #motion_z {ns}.data += #temp_z {ns}.data
-
-# Remember the number of added motion (for normalizing)
-scoreboard players add #added {ns}.data 1
-
-# Remove marker
-kill @s
-""")
-
 	write_function(f"{ns}:kart/called_by_player", f"""
 tag @s add {ns}.speed_up
-execute if entity @s[tag=!{ns}.no_steering] run data modify entity @s Rotation set from storage {ns}:main Rotation
-execute if entity @s[tag={ns}.no_steering] run function {ns}:kart/effects/no_steering
+execute if entity @s[tag={ns}.no_steering] run function {ns}:kart/effects/full_ahead
 
 function {ns}:kart/tick/calculations
 """)
@@ -110,50 +93,45 @@ kill @s
 """)
 
 	write_function(f"{ns}:kart/motion_from_input", f"""
-scoreboard players set #motion_x {ns}.data 0
-scoreboard players set #motion_z {ns}.data 0
-
-# Add motion depending on input
-scoreboard players set #added {ns}.data 0
-execute if predicate {ns}:input/forward rotated ~ 0 positioned 0 0 0 positioned ^ ^ ^10000 summon marker run function {ns}:kart/add_motion_from_marker_pos
-execute if predicate {ns}:input/backward rotated ~ 0 positioned 0 0 0 positioned ^ ^ ^-10500 summon marker run function {ns}:kart/add_motion_from_marker_pos
-execute if predicate {ns}:input/right rotated ~ 0 positioned 0 0 0 positioned ^-10000 ^ ^ summon marker run function {ns}:kart/add_motion_from_marker_pos
-execute if predicate {ns}:input/left rotated ~ 0 positioned 0 0 0 positioned ^10000 ^ ^ summon marker run function {ns}:kart/add_motion_from_marker_pos
+# Push along the heading of the kart and to its left, and the number of keys held
+scoreboard players set #forward {ns}.data 0
+scoreboard players set #left {ns}.data 0
+scoreboard players set #keys {ns}.data 0
+execute if predicate {ns}:input/forward run scoreboard players add #forward {ns}.data 15000
+execute if predicate {ns}:input/forward run scoreboard players add #keys {ns}.data 1
+execute if predicate {ns}:input/backward run scoreboard players remove #forward {ns}.data 15750
+execute if predicate {ns}:input/backward run scoreboard players add #keys {ns}.data 1
+execute if predicate {ns}:input/left run scoreboard players add #left {ns}.data 15000
+execute if predicate {ns}:input/left run scoreboard players add #keys {ns}.data 1
+execute if predicate {ns}:input/right run scoreboard players remove #left {ns}.data 15000
+execute if predicate {ns}:input/right run scoreboard players add #keys {ns}.data 1
 
 # Normalize motion if 2 inputs (divide by 1.41421356237 = sqrt(2))
-execute if score #added {ns}.data matches 2 run function {ns}:kart/normalize_motion
+execute if score #keys {ns}.data matches 2 run function {ns}:kart/normalize_motion
 """)
 
 	write_function(f"{ns}:kart/normalize_motion", f"""
 # Normalize motion (divide by 1.41421356237 = sqrt(2))
-scoreboard players operation #motion_x {ns}.data *= #10000 {ns}.data
-scoreboard players operation #motion_x {ns}.data /= #14142 {ns}.data
+scoreboard players operation #forward {ns}.data *= #10000 {ns}.data
+scoreboard players operation #forward {ns}.data /= #14142 {ns}.data
 
-scoreboard players operation #motion_z {ns}.data *= #10000 {ns}.data
-scoreboard players operation #motion_z {ns}.data /= #14142 {ns}.data
+scoreboard players operation #left {ns}.data *= #10000 {ns}.data
+scoreboard players operation #left {ns}.data /= #14142 {ns}.data
 
 """)
 
 	write_function(f"{ns}:kart/player_moving", f"""
 tag @s add {ns}.temp
 
-# Store player motion and call function to the vehicle (Old code < 1.21)
-# execute store result score #motion_x {ns}.data run data get entity @s Motion[0] 1000000
-# execute store result score #motion_z {ns}.data run data get entity @s Motion[2] 1000000
-
-# Store player motion and call function to the vehicle (New code >= 1.21)
 function {ns}:kart/motion_from_input
-
-data modify storage {ns}:main Rotation set from entity @s Rotation
 scoreboard players set #instant_engine_max {ns}.data 0
 
-execute on vehicle at @s[tag=!{ns}.forced_acceleration] run function {ns}:kart/called_by_player
+# The rotation is still the player's here, so the kart faces where they look
+execute on vehicle if entity @s[tag=!{ns}.forced_acceleration,tag=!{ns}.no_steering] run rotate @s ~ ~
+execute on vehicle if entity @s[tag=!{ns}.forced_acceleration] positioned as @s run function {ns}:kart/called_by_player
 
-data remove storage {ns}:main Rotation
 tag @s remove {ns}.temp
-
-scoreboard players set #motion_x {ns}.data 0
-scoreboard players set #motion_z {ns}.data 0
+scoreboard players set #keys {ns}.data 0
 """)
 
 	write_function(f"{ns}:kart/stop_motion", f"""
@@ -196,32 +174,16 @@ tag @s remove {ns}.owner
 """)
 
 	write_function(f"{ns}:kart/title_actionbar", f"""
-# Remember the old position
-execute store result score #new_pos_x {ns}.data run data get entity @s Pos[0] 10000
-execute store result score #new_pos_z {ns}.data run data get entity @s Pos[2] 10000
-
-# Calculate the speed
+# Speed in tenths of a block per second: positions count 10000 per block, and a second has 20 ticks
 scoreboard players operation @s {ns}.old_pos_x -= #new_pos_x {ns}.data
 scoreboard players operation @s {ns}.old_pos_z -= #new_pos_z {ns}.data
-scoreboard players operation @s[scores={{{ns}.old_pos_x=..-1}}] {ns}.old_pos_x *= #-1 {ns}.data
-scoreboard players operation @s[scores={{{ns}.old_pos_z=..-1}}] {ns}.old_pos_z *= #-1 {ns}.data
-scoreboard players operation @s {ns}.old_pos_x *= @s {ns}.old_pos_x
-scoreboard players operation @s {ns}.old_pos_z *= @s {ns}.old_pos_z
-scoreboard players operation @s {ns}.old_pos_x += @s {ns}.old_pos_z
-scoreboard players operation #input {ns}.data = @s {ns}.old_pos_x
-function {ns}:math/sqrt
-scoreboard players operation #output {ns}.data *= #20 {ns}.data
-scoreboard players operation @s {ns}.old_pos_x = #output {ns}.data
-scoreboard players operation @s {ns}.old_pos_z = #output {ns}.data
-scoreboard players operation @s {ns}.old_pos_x /= #10000 {ns}.data
-scoreboard players operation @s {ns}.old_pos_z %= #10000 {ns}.data
-scoreboard players operation @s {ns}.old_pos_z /= #1000 {ns}.data
+execute store result score #t_first_digits {ns}.data run compute default float {ns}:kart/distance 0.02
+scoreboard players operation #t_second_digits {ns}.data = #t_first_digits {ns}.data
+scoreboard players operation #t_first_digits {ns}.data /= #10 {ns}.data
+scoreboard players operation #t_second_digits {ns}.data %= #10 {ns}.data
 
-# Copy scores and tellraw the speed
 scoreboard players operation #t_engine {ns}.data = @s {ns}.engine
-scoreboard players operation #t_first_digits {ns}.data = @s {ns}.old_pos_x
-scoreboard players operation #t_second_digits {ns}.data = @s {ns}.old_pos_z
-execute on passengers run title @s actionbar [{{"text":"Engine: ","color":"yellow"}},{{"score":{{"name":"#t_engine","objective":"{ns}.data"}},"color":"aqua"}},{{"text":" rpm | Speed: "}},{{"score":{{"name":"#t_first_digits","objective":"{ns}.data"}},"color":"aqua"}},{{"text":","}},{{"score":{{"name":"#t_second_digits","objective":"{ns}.data"}},"color":"aqua"}},{{"text":" blocks/s "}}]
+execute on passengers if entity @s[type=player] run title @s actionbar [{{"text":"Engine: ","color":"yellow"}},{{"score":{{"name":"#t_engine","objective":"{ns}.data"}},"color":"aqua"}},{{"text":" rpm | Speed: "}},{{"score":{{"name":"#t_first_digits","objective":"{ns}.data"}},"color":"aqua"}},{{"text":","}},{{"score":{{"name":"#t_second_digits","objective":"{ns}.data"}},"color":"aqua"}},{{"text":" blocks/s "}}]
 
 # Reset the old position
 scoreboard players operation @s {ns}.old_pos_x = #new_pos_x {ns}.data
@@ -232,7 +194,5 @@ scoreboard players operation @s {ns}.old_pos_z = #new_pos_z {ns}.data
 ## Conditions if the vehicle have a passenger
 scoreboard players set #have_passenger {ns}.data 0
 execute store success score #have_passenger {ns}.data on passengers if entity @s[type=player] run scoreboard players set #have_passenger {ns}.data 1
-execute if score #have_passenger {ns}.data matches 0 run effect give @s slowness 1 255 true
-execute if score #have_passenger {ns}.data matches 1 run effect clear @s slowness
 """)
 
