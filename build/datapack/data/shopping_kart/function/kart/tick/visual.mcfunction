@@ -3,7 +3,7 @@
 #
 # @executed	as @e[tag=shopping_kart.kart_visual]
 #
-# @within	shopping_kart:v1.6.2/tick [ as @e[tag=shopping_kart.kart_visual] ]
+# @within	shopping_kart:v1.6.3/tick [ as @e[tag=shopping_kart.kart_visual] ]
 #
 
 ## Kill self if there is no vehicle, but face its back otherwise
