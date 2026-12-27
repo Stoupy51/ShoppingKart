@@ -32,7 +32,9 @@ execute if score #mountable shopping_kart.data matches 1 unless predicate shoppi
 function shopping_kart:kart/physics/predict_position
 
 ## Title actionbar
-execute if score #have_passenger shopping_kart.data matches 1 run function shopping_kart:kart/title_actionbar
+execute if score #refresh_title shopping_kart.data matches 1 if score #have_passenger shopping_kart.data matches 1 run function shopping_kart:kart/title_actionbar
+scoreboard players operation @s shopping_kart.old_pos_x = #new_pos_x shopping_kart.data
+scoreboard players operation @s shopping_kart.old_pos_z = #new_pos_z shopping_kart.data
 
 # Remove temp tag & Add tag to avoid double calculation
 tag @s remove shopping_kart.temp

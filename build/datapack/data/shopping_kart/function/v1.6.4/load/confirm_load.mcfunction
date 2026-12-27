@@ -1,13 +1,13 @@
 
-#> shopping_kart:v1.6.3/load/confirm_load
+#> shopping_kart:v1.6.4/load/confirm_load
 #
-# @within	shopping_kart:v1.6.3/load/secondary
+# @within	shopping_kart:v1.6.4/load/secondary
 #
 
 # Confirm load
-tellraw @a[tag=convention.debug] {"text":"[Loaded ShoppingKart v1.6.3]","color":"green"}
+tellraw @a[tag=convention.debug] {"text":"[Loaded ShoppingKart v1.6.4]","color":"green"}
 scoreboard players set #shopping_kart.loaded load.status 1
-function shopping_kart:v1.6.3/load/set_items_storage
+function shopping_kart:v1.6.4/load/set_items_storage
 
 scoreboard objectives add shopping_kart.data dummy
 scoreboard objectives add shopping_kart.id dummy
@@ -26,6 +26,7 @@ scoreboard objectives add shopping_kart.cruise_control dummy
 scoreboard objectives add shopping_kart.collision_factor dummy
 scoreboard objectives add shopping_kart.restitution dummy
 scoreboard objectives add shopping_kart.hit_tick dummy
+scoreboard objectives add shopping_kart.heading dummy
 
 scoreboard objectives add shopping_kart.trigger_model trigger
 scoreboard objectives add shopping_kart.current_model dummy

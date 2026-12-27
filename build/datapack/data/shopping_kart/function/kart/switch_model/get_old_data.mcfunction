@@ -34,5 +34,6 @@ execute store result storage shopping_kart:main temp.scores.shopping_kart.reacto
 execute store result storage shopping_kart:main temp.scores.shopping_kart.cruise_control int 1 run scoreboard players get @s shopping_kart.cruise_control
 execute store result storage shopping_kart:main temp.scores.shopping_kart.collision_factor int 1 run scoreboard players get @s shopping_kart.collision_factor
 execute store result storage shopping_kart:main temp.scores.shopping_kart.restitution int 1 run scoreboard players get @s shopping_kart.restitution
+execute store result storage shopping_kart:main temp.scores.shopping_kart.heading int 1 run scoreboard players get @s shopping_kart.heading
 execute store result storage shopping_kart:main temp.scores.switch.temp.compteur int 1 run scoreboard players get @s switch.temp.compteur
 
