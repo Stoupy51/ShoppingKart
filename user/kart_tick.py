@@ -35,7 +35,9 @@ execute if score #mountable {ns}.data matches 1 unless predicate {ns}:has_mount_
 function {ns}:kart/physics/predict_position
 
 ## Title actionbar
-execute if score #have_passenger {ns}.data matches 1 run function {ns}:kart/title_actionbar
+execute if score #refresh_title {ns}.data matches 1 if score #have_passenger {ns}.data matches 1 run function {ns}:kart/title_actionbar
+scoreboard players operation @s {ns}.old_pos_x = #new_pos_x {ns}.data
+scoreboard players operation @s {ns}.old_pos_z = #new_pos_z {ns}.data
 
 # Remove temp tag & Add tag to avoid double calculation
 tag @s remove {ns}.temp

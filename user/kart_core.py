@@ -184,10 +184,6 @@ scoreboard players operation #t_second_digits {ns}.data %= #10 {ns}.data
 
 scoreboard players operation #t_engine {ns}.data = @s {ns}.engine
 execute on passengers if entity @s[type=player] run title @s actionbar [{{"text":"Engine: ","color":"yellow"}},{{"score":{{"name":"#t_engine","objective":"{ns}.data"}},"color":"aqua"}},{{"text":" rpm | Speed: "}},{{"score":{{"name":"#t_first_digits","objective":"{ns}.data"}},"color":"aqua"}},{{"text":","}},{{"score":{{"name":"#t_second_digits","objective":"{ns}.data"}},"color":"aqua"}},{{"text":" blocks/s "}}]
-
-# Reset the old position
-scoreboard players operation @s {ns}.old_pos_x = #new_pos_x {ns}.data
-scoreboard players operation @s {ns}.old_pos_z = #new_pos_z {ns}.data
 """)
 
 	write_function(f"{ns}:kart/visual_passenger", f"""

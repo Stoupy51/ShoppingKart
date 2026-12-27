@@ -25,6 +25,9 @@ def beet_default(ctx: Context) -> None:
 	setup_resources(ctx)
 
 	write_tick_file(f"""
+# Each action bar is a packet to its driver, so it is refreshed every other tick
+execute store success score #refresh_title {ns}.data if score #refresh_title {ns}.data matches 0
+
 # Detect if a player is moving
 execute as @a[gamemode=!spectator,predicate={ns}:input/any,predicate={ns}:has_kart_vehicle] at @s run function {ns}:kart/player_moving
 
@@ -57,6 +60,7 @@ scoreboard objectives add {ns}.cruise_control dummy
 scoreboard objectives add {ns}.collision_factor dummy
 scoreboard objectives add {ns}.restitution dummy
 scoreboard objectives add {ns}.hit_tick dummy
+scoreboard objectives add {ns}.heading dummy
 
 scoreboard objectives add {ns}.trigger_model trigger
 scoreboard objectives add {ns}.current_model dummy
