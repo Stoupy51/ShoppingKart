@@ -24,6 +24,8 @@ function {ns}:kart/physics/get_surface
 
 # Each read or write of an entity's NBT converts it whole, so the kart is read once here and written once in apply_motion
 data modify storage {ns}:temp kart set from entity @s
+execute if entity @s[tag={ns}.no_steering] run function {ns}:kart/effects/hold_heading
+execute if entity @s[tag=!{ns}.no_steering] store result score @s {ns}.heading run data get storage {ns}:temp kart.Rotation[0] 1000
 
 ## Stop motion when predicted position isn't reached
 # The push of this tick keeps the engine speed from before the impact

@@ -51,6 +51,13 @@ scoreboard players set #left {ns}.data 0
 scoreboard players set #keys {ns}.data 1
 """)
 
+	write_function(f"{ns}:kart/effects/hold_heading", f"""
+# The pig under the kart wanders and turns by itself, so a kart that nobody steers is turned back
+execute unless score @s {ns}.heading = @s {ns}.heading run return run execute store result score @s {ns}.heading run data get storage {ns}:temp kart.Rotation[0] 1000
+execute store result storage {ns}:temp kart.Rotation[0] float 0.001 run scoreboard players get @s {ns}.heading
+data modify entity @s Rotation set from storage {ns}:temp kart.Rotation
+""")
+
 	write_function(f"{ns}:kart/effects/speed_down", f"""
 # Slow down engine 28 per tick
 scoreboard players remove @s {ns}.engine 28
