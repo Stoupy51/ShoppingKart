@@ -1,7 +1,7 @@
 
-#> shopping_kart:v1.6.4/load/set_items_storage
+#> shopping_kart:v1.6.5/load/set_items_storage
 #
-# @within	shopping_kart:v1.6.4/load/confirm_load
+# @within	shopping_kart:v1.6.5/load/confirm_load
 #
 
 # Items storage
