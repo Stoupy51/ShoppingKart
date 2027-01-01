@@ -99,7 +99,7 @@ scoreboard players set #left {ns}.data 0
 scoreboard players set #keys {ns}.data 0
 execute if predicate {ns}:input/forward run scoreboard players add #forward {ns}.data 15000
 execute if predicate {ns}:input/forward run scoreboard players add #keys {ns}.data 1
-execute if predicate {ns}:input/backward run scoreboard players remove #forward {ns}.data 15750
+execute if predicate {ns}:input/backward run scoreboard players remove #forward {ns}.data 14250
 execute if predicate {ns}:input/backward run scoreboard players add #keys {ns}.data 1
 execute if predicate {ns}:input/left run scoreboard players add #left {ns}.data 15000
 execute if predicate {ns}:input/left run scoreboard players add #keys {ns}.data 1

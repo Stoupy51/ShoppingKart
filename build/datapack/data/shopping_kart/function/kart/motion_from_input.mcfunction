@@ -12,7 +12,7 @@ scoreboard players set #left shopping_kart.data 0
 scoreboard players set #keys shopping_kart.data 0
 execute if predicate shopping_kart:input/forward run scoreboard players add #forward shopping_kart.data 15000
 execute if predicate shopping_kart:input/forward run scoreboard players add #keys shopping_kart.data 1
-execute if predicate shopping_kart:input/backward run scoreboard players remove #forward shopping_kart.data 15750
+execute if predicate shopping_kart:input/backward run scoreboard players remove #forward shopping_kart.data 14250
 execute if predicate shopping_kart:input/backward run scoreboard players add #keys shopping_kart.data 1
 execute if predicate shopping_kart:input/left run scoreboard players add #left shopping_kart.data 15000
 execute if predicate shopping_kart:input/left run scoreboard players add #keys shopping_kart.data 1
